@@ -12,6 +12,9 @@ def linear_search(nums, x) -> int:
             return i
     return -1
 
+# 10
+# 100
+
 
 def binary_search(sorted_nums, x) -> int:
     """

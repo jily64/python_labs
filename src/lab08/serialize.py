@@ -2,37 +2,49 @@ import json
 from json import JSONDecodeError
 from pathlib import Path
 
-from src.lab08.models import validate_student, student_from_dict
+from src.lab08.models import student_from_dict, student_to_dict
 
 def students_to_json(students, path):
     path = Path(path)
-    if not path.is_file():
+    if path.is_dir():
         raise ValueError("Must be a file, not dir")
-    
+
+    data = [student_to_dict(s) for s in students]
+
     with open(path, "w", encoding="utf-8") as f:
-        json.dump(students, f, ensure_ascii=False, indent=2)
-    
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
 def students_from_json(path) -> list[dict]:
     path = Path(path)
-    if not path.is_file():
+    if path.is_dir():
         raise ValueError("Must be a file, not dir")
 
     try:
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
-    
+
     except JSONDecodeError:
-        raise JSONDecodeError("Incorrect JSON syntax")
+        raise ValueError("Incorrect JSON syntax") from None
     except FileNotFoundError:
         raise FileNotFoundError("No file found")
-    except Exception as e:
-        raise e
+
+    if not isinstance(data, list):
+        raise ValueError("JSON must be an array")
 
     skipped = 0
-    for i in data:
+    errors = []
+    students = []
+    for index, i in enumerate(data):
         try:
-            validate_student(i) 
-            fixed = student_from_dict(i)
-        except:
+            students.append(student_from_dict(i))
+        except (ValueError, TypeError, KeyError) as e:
             skipped += 1
-            continue
+            errors.append(f"record {index + 1}: {e}")
+
+    if skipped:
+        print(f"Skipped {skipped} records")
+        for error in errors:
+            print(error)
+
+    return students
+
