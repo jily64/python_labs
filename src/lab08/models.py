@@ -10,33 +10,33 @@ def make_student(fio, birthdate, group, gpa) -> dict:
 
     # checkers
     # fio
-    if not isinstance(fio, str):
-        raise ValueError("incorrect fio type")
-    if not fio.strip():
-        raise ValueError("incorrect fio data")
+    # if not isinstance(fio, str):
+    #     raise ValueError("incorrect fio type")
+    # if not fio.strip():
+    #     raise ValueError("incorrect fio data")
 
-    # group
-    if not isinstance(group, str):
-        raise ValueError("incorrect group type")
-    if not group.strip():
-        raise ValueError("incorrect group data")
+    # # group
+    # if not isinstance(group, str):
+    #     raise ValueError("incorrect group type")
+    # if not group.strip():
+    #     raise ValueError("incorrect group data")
     
-    # birthdate
-    if not isinstance(birthdate, str):
-        raise ValueError("incorrect birthdate type")
-    try:
-        parsed_date = date.fromisoformat(birthdate)
-    except ValueError:
-        raise ValueError("incorrect birthdate data type")
-    if parsed_date > date.today():
-        raise ValueError("birthdate cant be in future")
+    # # birthdate
+    # if not isinstance(birthdate, str):
+    #     raise ValueError("incorrect birthdate type")
+    # try:
+    #     parsed_date = date.fromisoformat(birthdate)
+    # except ValueError:
+    #     raise ValueError("incorrect birthdate data type")
+    # if parsed_date > date.today():
+    #     raise ValueError("birthdate cant be in future")
 
-    # gpa
-    if isinstance(gpa, bool) or not isinstance(gpa, (int, float)):
-        raise ValueError("incorrect gpa type")
-    gpa = float(gpa)
-    if not (0 <= gpa <= 5):
-        raise ValueError("gpa must be between 0 and 5")
+    # # gpa
+    # if isinstance(gpa, bool) or not isinstance(gpa, (int, float)):
+    #     raise ValueError("incorrect gpa type")
+    # gpa = float(gpa)
+    # if not (0 <= gpa <= 5):
+    #     raise ValueError("gpa must be between 0 and 5")
 
     return {"fio": fio, "birthdate": birthdate, "group": group, "gpa": gpa}
     
